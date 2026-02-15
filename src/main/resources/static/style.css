@@ -1,0 +1,338 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+    background: #f5f0eb;
+    color: #333;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #5a4a3a;
+}
+
+/* カレンダー */
+.calendar-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.calendar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.calendar-nav button {
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.calendar-nav button:hover {
+    background: #eee;
+}
+
+#currentMonth {
+    font-size: 18px;
+    font-weight: bold;
+    color: #5a4a3a;
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.calendar-header span:first-child { color: #e55; }
+.calendar-header span:last-child { color: #58c; }
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendar-grid .day {
+    text-align: center;
+    padding: 4px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    position: relative;
+}
+
+.calendar-grid .day:hover {
+    background: #e8e0d8;
+}
+
+.calendar-grid .day.today {
+    border: 2px solid #b08060;
+}
+
+.calendar-grid .day.selected {
+    background: #b08060;
+    color: #fff;
+}
+
+.calendar-grid .day.has-entry .day-number {
+    font-weight: bold;
+    color: #b08060;
+}
+
+.calendar-grid .day.sun { color: #e55; }
+.calendar-grid .day.sat { color: #58c; }
+.calendar-grid .day.empty { cursor: default; min-height: 0; }
+
+.day-number {
+    font-size: 13px;
+    line-height: 1;
+}
+
+.day-thumb {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 2px;
+}
+
+/* 気分グラフリンク */
+.mood-link {
+    display: block;
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    color: #5a4a3a;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.15s;
+}
+
+.mood-link:hover {
+    background: #f0e8e0;
+}
+
+/* 編集ページヘッダー */
+.edit-header {
+    margin-bottom: 16px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #b08060;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.edit-header h2 {
+    color: #5a4a3a;
+    font-size: 18px;
+}
+
+/* エディター */
+.editor-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.editor-section h2 {
+    color: #5a4a3a;
+    margin-bottom: 16px;
+    font-size: 16px;
+}
+
+/* 写真 */
+.photo-section {
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.photo-preview {
+    width: 100%;
+    min-height: 120px;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: #faf8f5;
+}
+
+.photo-preview img {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+.photo-preview p {
+    color: #aaa;
+}
+
+.upload-btn {
+    display: inline-block;
+    background: #d4c4b0;
+    color: #5a4a3a;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.15s;
+}
+
+.upload-btn:hover {
+    background: #c4b4a0;
+}
+
+/* 気分選択 */
+.mood-section {
+    margin-bottom: 16px;
+}
+
+.mood-label {
+    font-size: 14px;
+    color: #5a4a3a;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.mood-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.mood-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mood-btn:hover {
+    border-color: #b08060;
+    transform: scale(1.1);
+}
+
+.mood-btn.active {
+    border-color: #b08060;
+    background: #f5ece4;
+    transform: scale(1.15);
+    box-shadow: 0 2px 8px rgba(176, 128, 96, 0.3);
+}
+
+/* テキスト */
+.text-section {
+    margin-bottom: 16px;
+}
+
+#diaryBody {
+    width: 100%;
+    height: 160px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+#diaryBody:focus {
+    outline: none;
+    border-color: #b08060;
+}
+
+.char-count {
+    text-align: right;
+    font-size: 12px;
+    color: #999;
+    margin-top: 4px;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 12px;
+    background: #b08060;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.save-btn:hover {
+    background: #9a6e50;
+}
+
+.message {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #5a4a3a;
+    min-height: 20px;
+}
+
+/* 気分グラフページ */
+.mood-graph-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin-top: 12px;
+}

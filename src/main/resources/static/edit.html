@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日記編集</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="edit-header">
+            <a href="index.html" class="back-link">&larr; カレンダーに戻る</a>
+            <h2 id="dateTitle"></h2>
+        </div>
+
+        <div class="editor-section">
+            <!-- 写真エリア -->
+            <div class="photo-section">
+                <div id="photoPreview" class="photo-preview">
+                    <p>写真なし</p>
+                </div>
+                <label class="upload-btn">
+                    写真をアップロード
+                    <input type="file" id="photoInput" accept="image/*" hidden>
+                </label>
+            </div>
+
+            <!-- 気分選択 -->
+            <div class="mood-section">
+                <p class="mood-label">今日の気分</p>
+                <div class="mood-buttons">
+                    <button type="button" class="mood-btn" data-mood="happy">😄</button>
+                    <button type="button" class="mood-btn" data-mood="good">😊</button>
+                    <button type="button" class="mood-btn" data-mood="neutral">😐</button>
+                    <button type="button" class="mood-btn" data-mood="sad">😢</button>
+                    <button type="button" class="mood-btn" data-mood="angry">😠</button>
+                </div>
+            </div>
+
+            <!-- テキストエリア -->
+            <div class="text-section">
+                <textarea id="diaryBody" maxlength="1000" placeholder="今日の出来事を書いてください..."></textarea>
+                <div class="char-count"><span id="charCount">0</span> / 1000</div>
+            </div>
+
+            <button id="saveBtn" class="save-btn">保存</button>
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="edit.js"></script>
+</body>
+</html>
